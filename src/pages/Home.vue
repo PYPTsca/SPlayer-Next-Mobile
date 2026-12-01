@@ -79,16 +79,18 @@ const openAlbum = (item: CoverItem): void => {
 <template>
   <div class="h-full overflow-y-auto [scrollbar-gutter:stable]">
     <div
-      class="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 pt-6"
+      class="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 pt-6 lt-md:gap-4 lt-md:px-4 lt-md:pt-2"
       :class="isFloatingBar ? 'pb-28' : 'pb-10'"
     >
       <!-- 问候 -->
       <header class="flex items-start justify-between gap-6">
         <div class="min-w-0">
-          <h1 class="text-3xl font-bold text-on-surface text-balance">{{ greetingTitle }}</h1>
+          <h1 class="text-3xl font-bold text-on-surface text-balance lt-md:text-2xl">
+            {{ greetingTitle }}
+          </h1>
           <p class="mt-2 text-sm text-on-surface-variant/70">{{ greetingSub }}</p>
         </div>
-        <div class="shrink-0 flex items-center gap-6">
+        <div class="shrink-0 flex items-center gap-6 lt-md:hidden">
           <div v-for="stat in headerStats" :key="stat.label" class="text-right">
             <div class="flex items-baseline justify-end gap-0.5">
               <span class="text-2xl font-bold text-on-surface tabular-nums">{{ stat.value }}</span>
@@ -100,9 +102,9 @@ const openAlbum = (item: CoverItem): void => {
       </header>
       <!-- Hero -->
       <SCard v-if="heroLoading || hero" radius="xl" flush class="min-h-40 -mb-3">
-        <div class="flex items-stretch gap-4 p-4">
+        <div class="flex items-stretch gap-4 p-4 lt-md:flex-col lt-md:items-stretch">
           <!-- 封面 -->
-          <div class="size-32 shrink-0 self-center overflow-hidden rounded-lg">
+          <div class="size-32 shrink-0 self-center overflow-hidden rounded-lg lt-md:size-24">
             <SImg :src="hero?.cover" :alt="hero?.title" class="size-full" />
           </div>
           <!-- 信息 -->
@@ -159,7 +161,7 @@ const openAlbum = (item: CoverItem): void => {
         </div>
       </SCard>
       <!-- 快捷入口 -->
-      <section class="grid grid-cols-4 gap-3">
+      <section class="grid grid-cols-4 gap-3 lt-md:grid-cols-2">
         <SCard
           v-for="action in quickActions"
           :key="action.title"
@@ -187,7 +189,7 @@ const openAlbum = (item: CoverItem): void => {
             {{ continueSubtitle }}
           </p>
         </div>
-        <div v-if="continueItems.length > 0" class="grid grid-cols-3 gap-3">
+        <div v-if="continueItems.length > 0" class="grid grid-cols-3 gap-3 lt-md:grid-cols-1">
           <SCard
             v-for="(item, index) in continueItems"
             :key="`${item.track.source}:${item.track.id}`"

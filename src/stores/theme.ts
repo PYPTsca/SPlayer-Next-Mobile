@@ -16,6 +16,8 @@ export const useThemeStore = defineStore(
   () => {
     /** 主题模式 */
     const mode = ref<ThemeMode>("system");
+    /** OLED 纯黑背景，移动端省电与观感 */
+    const oledBlack = ref(false);
     /** 颜色来源 */
     const source = ref<ThemeSource>("default");
     /** 自定义主色 HEX */
@@ -85,6 +87,7 @@ export const useThemeStore = defineStore(
         : generatePalette(effectiveColor.value, isDark.value, effectiveGlobalTint.value);
       applyThemeToDOM(palette, coverColor.value, isDark.value);
       document.documentElement.dataset.appearanceStyle = effectiveStyle.value;
+      document.documentElement.dataset.oledBlack = oledBlack.value ? "true" : "false";
     };
 
     /** 循环切换主题模式 */
@@ -128,10 +131,12 @@ export const useThemeStore = defineStore(
       watch([isDark, effectiveColor, source, effectiveGlobalTint, coverColor, effectiveStyle], () =>
         apply(),
       );
+      watch(oledBlack, () => apply());
     };
 
     return {
       mode,
+      oledBlack,
       source,
       customColor,
       globalTint,
@@ -153,6 +158,7 @@ export const useThemeStore = defineStore(
       storage: localStorage,
       pick: [
         "mode",
+        "oledBlack",
         "source",
         "customColor",
         "globalTint",

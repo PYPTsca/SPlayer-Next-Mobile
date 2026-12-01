@@ -20,6 +20,10 @@ const isInternalNavigation = (url: string): boolean => {
   return !!devBase && url.startsWith(devBase);
 };
 
+/** 默认窗口尺寸：手机竖屏比例 */
+const DEFAULT_MOBILE_WIDTH = 420;
+const DEFAULT_MOBILE_HEIGHT = 880;
+
 let mainWindow: BrowserWindow | null = null;
 let firstPaint: Promise<void> = Promise.resolve();
 let startupShown = false;
@@ -34,9 +38,16 @@ export const createMainWindow = (): BrowserWindow => {
 
   const borderlessWindow = store.get("system.borderlessWindow") ?? true;
 
+  /** 默认以手机竖屏比例打开，横屏保存尺寸回退到该默认值 */
+  const savedState = legacyState;
+  const savedSize =
+    savedState?.width && savedState?.height && savedState.height > savedState.width
+      ? { width: savedState.width, height: savedState.height }
+      : { width: DEFAULT_MOBILE_WIDTH, height: DEFAULT_MOBILE_HEIGHT };
+
   mainWindow = createWindow({
-    width: legacyState?.width ?? 1280,
-    height: legacyState?.height ?? 800,
+    width: savedSize.width,
+    height: savedSize.height,
     x: legacyState?.x ?? undefined,
     y: legacyState?.y ?? undefined,
     // 位置、尺寸与最大化状态

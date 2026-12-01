@@ -800,7 +800,8 @@
       "localCache": "本地与缓存",
       "plugins": "插件管理",
       "other": "其他设置",
-      "about": "关于软件"
+      "about": "关于软件",
+      "mobile": "移动端"
     },
     "section": {
       "platformLogin": "平台登录",
@@ -2403,6 +2404,26 @@
       "runtime": {
         "label": "分析运行时"
       }
+    },
+    "mobile": {
+      "followSystem": {
+        "label": "跟随系统深浅色",
+        "description": "随系统外观自动切换亮色与暗色"
+      },
+      "oledBlack": {
+        "label": "OLED 纯黑背景",
+        "description": "暗色模式下背景使用纯黑，省电且对比更纯净"
+      },
+      "sharedAudio": {
+        "label": "与其他应用同时播放",
+        "description": "控制音频设备是否独占",
+        "sharedDesc": "共享音频设备，可与其他应用同时发声",
+        "exclusiveDesc": "独占音频设备，延迟更低但会静音其他应用"
+      },
+      "platform": {
+        "label": "系统级播放适配",
+        "description": "桌面端由原生 media-ctrl 提供系统媒体控件与喜欢按钮；打包到移动端后由宿主平台的媒体会话接管，锁屏与通知栏展示当前播放状态"
+      }
     }
   },
   "collection": {
@@ -2552,6 +2573,45 @@
       "trackNumber": "音轨号",
       "discNumber": "碟号",
       "lyrics": "内嵌歌词"
+    }
+  },
+  "mobile": {
+    "tab": {
+      "home": "首页",
+      "player": "播放",
+      "playlists": "歌单",
+      "profile": "我的",
+      "heartMode": "心动"
+    },
+    "top": {
+      "back": "返回",
+      "searchPlaceholder": "搜索歌曲、歌手或专辑"
+    },
+    "player": {
+      "nowPlaying": "正在播放",
+      "lyrics": "歌词",
+      "noLyric": "暂无歌词",
+      "lyricLoading": "歌词加载中",
+      "noTrack": "还没有正在播放的歌曲",
+      "unknownTrack": "未知歌曲",
+      "queue": "播放列表"
+    },
+    "playlists": {
+      "title": "歌单",
+      "create": "新建歌单",
+      "empty": "还没有歌单，点右上角新建"
+    },
+    "profile": {
+      "clickLogin": "点击登录",
+      "loginHint": "登录后同步歌单与收藏",
+      "noSignature": "暂无个性签名",
+      "mobileSettings": "移动端设置",
+      "about": "关于"
+    },
+    "queue": {
+      "title": "播放队列",
+      "playing": "播放中",
+      "empty": "播放队列是空的"
     }
   }
 }

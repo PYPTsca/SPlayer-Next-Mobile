@@ -5,6 +5,8 @@ import { useSettingsStore } from "@/stores/settings";
 import { useOrpheusProtocol } from "@/composables/useOrpheusProtocol";
 import { useExternalFileHandler } from "@/composables/useExternalFileHandler";
 import { useResponsiveLayout } from "@/composables/useResponsiveLayout";
+import { useMobileMode } from "@/composables/useMobileMode";
+import MobileShell from "@/components/mobile/MobileShell.vue";
 import { coverTransitionActive, installCoverTransitions } from "@/services/coverTransition";
 import {
   fullPlayerReady,
@@ -17,6 +19,8 @@ const router = useRouter();
 const status = useStatusStore();
 const settings = useSettingsStore();
 const { sidebarCollapsed } = useResponsiveLayout();
+/** 竖屏窄窗口切换为手机界面 */
+const { isMobile } = useMobileMode();
 
 // 接入 orpheus 协议唤起与外部音频文件播放
 useOrpheusProtocol();
@@ -158,58 +162,64 @@ const playerBarInnerClass = computed(() => {
 </script>
 
 <template>
-  <!-- 主界面 -->
-  <div
-    class="player-shell h-screen flex overflow-hidden bg-app text-on-surface transition-[transform,opacity] duration-360 ease-[cubic-bezier(0.25,1,0.35,1)] origin-center"
-    :style="playerTransitionActive ? { transition: 'none' } : undefined"
-    :class="isPlayerExpanded && fullPlayerReady ? 'scale-95 opacity-0 pointer-events-none' : ''"
-  >
-    <!-- 侧边栏 -->
-    <aside
-      class="shrink-0 bg-surface-panel overflow-y-auto z-10 transition-[width,margin] duration-300"
-      :class="[sidebarCollapsed ? 'w-16' : 'w-60', sidebarClass]"
+  <!-- 手机界面 -->
+  <MobileShell v-if="isMobile" />
+
+  <!-- 桌面界面 -->
+  <template v-else>
+    <!-- 主界面 -->
+    <div
+      class="player-shell h-screen flex overflow-hidden bg-app text-on-surface transition-[transform,opacity] duration-360 ease-[cubic-bezier(0.25,1,0.35,1)] origin-center"
+      :style="playerTransitionActive ? { transition: 'none' } : undefined"
+      :class="isPlayerExpanded && fullPlayerReady ? 'scale-95 opacity-0 pointer-events-none' : ''"
     >
-      <SideBar />
-    </aside>
+      <!-- 侧边栏 -->
+      <aside
+        class="shrink-0 bg-surface-panel overflow-y-auto z-10 transition-[width,margin] duration-300"
+        :class="[sidebarCollapsed ? 'w-16' : 'w-60', sidebarClass]"
+      >
+        <SideBar />
+      </aside>
 
-    <!-- 右侧主区域 -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-0" :class="mainMarginClass">
-      <!-- 顶部导航 -->
-      <header class="h-16 shrink-0 flex items-center px-3">
-        <NavHeader />
-      </header>
+      <!-- 右侧主区域 -->
+      <div class="flex-1 flex flex-col min-w-0 min-h-0" :class="mainMarginClass">
+        <!-- 顶部导航 -->
+        <header class="h-16 shrink-0 flex items-center px-3">
+          <NavHeader />
+        </header>
 
-      <!-- 主内容区 -->
-      <main ref="mainContainerRef" class="flex-1 overflow-y-auto overflow-x-hidden">
-        <RouterView v-slot="{ Component }">
-          <Transition
-            :name="routeTransitionName"
-            :css="!coverTransitionActive"
-            :mode="coverTransitionActive ? undefined : 'out-in'"
-            @after-enter="handleAfterEnter"
-          >
-            <KeepAlive :max="10" :include="cachedViews">
-              <component :is="Component" :key="routeKey" />
-            </KeepAlive>
-          </Transition>
-        </RouterView>
-      </main>
+        <!-- 主内容区 -->
+        <main ref="mainContainerRef" class="flex-1 overflow-y-auto overflow-x-hidden">
+          <RouterView v-slot="{ Component }">
+            <Transition
+              :name="routeTransitionName"
+              :css="!coverTransitionActive"
+              :mode="coverTransitionActive ? undefined : 'out-in'"
+              @after-enter="handleAfterEnter"
+            >
+              <KeepAlive :max="10" :include="cachedViews">
+                <component :is="Component" :key="routeKey" />
+              </KeepAlive>
+            </Transition>
+          </RouterView>
+        </main>
+      </div>
     </div>
-  </div>
 
-  <!-- 底部播放栏 -->
-  <Transition
-    enter-active-class="transition-transform duration-300 ease-out"
-    leave-active-class="transition-transform duration-300 ease-in"
-    enter-from-class="translate-y-full"
-    leave-to-class="translate-y-full"
-  >
-    <div v-if="showPlayerBar" :class="playerBarWrapperClass">
-      <footer :class="playerBarInnerClass">
-        <PlayerBar />
-      </footer>
-    </div>
-  </Transition>
+    <!-- 底部播放栏 -->
+    <Transition
+      enter-active-class="transition-transform duration-300 ease-out"
+      leave-active-class="transition-transform duration-300 ease-in"
+      enter-from-class="translate-y-full"
+      leave-to-class="translate-y-full"
+    >
+      <div v-if="showPlayerBar" :class="playerBarWrapperClass">
+        <footer :class="playerBarInnerClass">
+          <PlayerBar />
+        </footer>
+      </div>
+    </Transition>
+  </template>
 
   <!-- Toast -->
   <SToast :max="1" />
@@ -217,8 +227,8 @@ const playerBarInnerClass = computed(() => {
   <SPerformanceMonitor v-if="appearance.showPerformanceMonitor" />
   <!-- Dialog -->
   <SDialogProvider />
-  <!-- 全屏播放器 -->
-  <FullPlayer v-if="fullPlayerLoaded" @vue:mounted="fullPlayerReady = true" />
+  <!-- 全屏播放器（桌面布局；手机界面使用 MobilePlayer） -->
+  <FullPlayer v-if="fullPlayerLoaded && !isMobile" @vue:mounted="fullPlayerReady = true" />
   <!-- 全局设置 -->
   <SettingsDialog />
   <!-- 更新弹窗 -->

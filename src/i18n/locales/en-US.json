@@ -800,7 +800,8 @@
       "localCache": "Local & Cache",
       "plugins": "Plugin Manager",
       "other": "Other",
-      "about": "About"
+      "about": "About",
+      "mobile": "Mobile"
     },
     "section": {
       "platformLogin": "Platform Login",
@@ -2403,6 +2404,26 @@
       "runtime": {
         "label": "Analysis runtime"
       }
+    },
+    "mobile": {
+      "followSystem": {
+        "label": "Follow system appearance",
+        "description": "Switch between light and dark with the system theme"
+      },
+      "oledBlack": {
+        "label": "OLED true black",
+        "description": "Use pure black surfaces in dark mode to save power"
+      },
+      "sharedAudio": {
+        "label": "Play along with other apps",
+        "description": "Control whether the audio device is exclusive",
+        "sharedDesc": "Shares the audio device, sounds together with other apps",
+        "exclusiveDesc": "Exclusive audio device, lower latency but mutes other apps"
+      },
+      "platform": {
+        "label": "System media integration",
+        "description": "On desktop the native media-ctrl module drives system media controls and likes; packaged for mobile, the platform media session takes over so lock screen and notification show the current track"
+      }
     }
   },
   "collection": {
@@ -2552,6 +2573,45 @@
       "trackNumber": "Track No.",
       "discNumber": "Disc No.",
       "lyrics": "Embedded Lyrics"
+    }
+  },
+  "mobile": {
+    "tab": {
+      "home": "Home",
+      "player": "Player",
+      "playlists": "Playlists",
+      "profile": "Me",
+      "heartMode": "Heart"
+    },
+    "top": {
+      "back": "Back",
+      "searchPlaceholder": "Search songs, artists or albums"
+    },
+    "player": {
+      "nowPlaying": "Now Playing",
+      "lyrics": "Lyrics",
+      "noLyric": "No lyrics",
+      "lyricLoading": "Loading lyrics",
+      "noTrack": "Nothing is playing",
+      "unknownTrack": "Unknown track",
+      "queue": "Queue"
+    },
+    "playlists": {
+      "title": "Playlists",
+      "create": "New playlist",
+      "empty": "No playlists yet, tap + to create one"
+    },
+    "profile": {
+      "clickLogin": "Tap to sign in",
+      "loginHint": "Sign in to sync playlists and favorites",
+      "noSignature": "No signature yet",
+      "mobileSettings": "Mobile settings",
+      "about": "About"
+    },
+    "queue": {
+      "title": "Play queue",
+      "playing": "Playing",
+      "empty": "Queue is empty"
     }
   }
 }

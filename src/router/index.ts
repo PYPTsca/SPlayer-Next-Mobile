@@ -23,6 +23,16 @@ const router = createRouter({
           component: () => import("@/pages/Home.vue"),
         },
         {
+          path: "m/playlists",
+          name: "mobile-playlists",
+          component: () => import("@/pages/MobilePlaylists.vue"),
+        },
+        {
+          path: "m/profile",
+          name: "mobile-profile",
+          component: () => import("@/pages/MobileProfile.vue"),
+        },
+        {
           path: "library",
           name: "library",
           component: () => import("@/pages/Library.vue"),

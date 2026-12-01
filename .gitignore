@@ -19,6 +19,13 @@ __pycache__/
 .vscode/settings.json
 .idea
 
+# 本地构建配置（含本机路径），不提交
+.cargo/config.toml
+
+# 受限终端下 dev 使用的本地 userData 与截图
+.devuserdata/
+.devshots/
+
 # Rust build artifacts
 **/target
 native/*/*.node
@@ -30,3 +37,5 @@ package-lock.json
 # Code signing certificates
 *.pfx
 *.p12
+*.mp3
+*.lrc
