@@ -16,6 +16,7 @@ const activeId = ref(initialCategory.value);
 const highlightKey = ref(initialHighlight.value);
 const scrollRef = ref<HTMLElement>();
 const isSearchActive = ref(false);
+const isDetailPage = ref(false);
 
 const activeCategory = computed(() => settingsSchema.find((c) => c.id === activeId.value));
 
@@ -33,8 +34,14 @@ const sectionStartIndices = computed(() => {
 const onCategorySelect = (id: string) => {
   activeId.value = id;
   highlightKey.value = undefined;
+  isDetailPage.value = true;
   rememberCategory(id);
   nextTick(() => scrollRef.value?.scrollTo({ top: 0 }));
+};
+
+const onBack = () => {
+  isDetailPage.value = false;
+  highlightKey.value = undefined;
 };
 
 /**
@@ -45,6 +52,7 @@ const onCategorySelect = (id: string) => {
  */
 const onSearchSelect = (categoryId: string, itemKey: string, parentKeys: string[] = []) => {
   highlightKey.value = itemKey;
+  isDetailPage.value = true;
   if (activeId.value !== categoryId) {
     activeId.value = categoryId;
   }
@@ -70,21 +78,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex h-full overflow-hidden">
-    <!-- 左侧 -->
-    <div class="w-70 shrink-0 flex flex-col bg-surface-panel p-5">
-      <h2 class="text-2xl font-bold mb-1 px-1">{{ t("settings.title") }}</h2>
-      <p class="text-sm text-on-surface-variant/80 mb-5 px-1">{{ t("settings.subtitle") }}</p>
+  <div class="h-full overflow-hidden bg-surface">
+    <Transition name="fade" mode="out-in">
+      <!-- 一级页面：设置分类 -->
+      <div v-if="!isDetailPage" key="categories" class="h-full flex flex-col bg-surface-panel p-5">
+        <h2 class="text-2xl font-bold mb-1 px-1">{{ t("settings.title") }}</h2>
+        <p class="text-sm text-on-surface-variant/80 mb-5 px-1">
+          {{ t("settings.subtitle") }}
+        </p>
 
-      <!-- 搜索 -->
-      <SettingsSearch
-        class="mb-4"
-        @select="onSearchSelect"
-        @active-change="isSearchActive = $event"
-      />
+        <SettingsSearch
+          class="mb-4"
+          @select="onSearchSelect"
+          @active-change="isSearchActive = $event"
+        />
 
-      <!-- 菜单 -->
-      <Transition name="fade">
         <div
           v-show="!isSearchActive"
           class="flex-1 min-h-0 overflow-y-auto [scrollbar-gutter:stable] -mr-5 pr-5"
@@ -95,40 +103,50 @@ onMounted(() => {
             @select="onCategorySelect"
           />
         </div>
-      </Transition>
 
-      <!-- 底部 -->
-      <div class="shrink-0 mt-auto pt-4 px-1 flex items-center gap-1">
-        <SButton variant="text" size="tiny" @click="openExternal(REPO_URL)">
-          <template #icon><IconLucideGithub /></template>
-          {{ REPO_NAME }}
-        </SButton>
-        <STag size="tiny">v{{ APP_VERSION }}</STag>
-        <STag v-if="IS_APPX" size="tiny">{{ t("settings.storeVersion") }}</STag>
+        <div class="shrink-0 mt-auto pt-4 px-1 flex items-center gap-1">
+          <SButton variant="text" size="tiny" @click="openExternal(REPO_URL)">
+            <template #icon><IconLucideGithub /></template>
+            {{ REPO_NAME }}
+          </SButton>
+          <STag size="tiny">v{{ APP_VERSION }}</STag>
+          <STag v-if="IS_APPX" size="tiny">{{ t("settings.storeVersion") }}</STag>
+        </div>
       </div>
-    </div>
 
-    <!-- 右侧 -->
-    <div
-      ref="scrollRef"
-      class="flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-surface py-6 px-8"
-    >
-      <div v-if="activeCategory" :key="activeCategory.id" class="animate-fade-in">
-        <component
-          :is="activeCategory.component"
-          v-if="activeCategory.component"
-          :highlight-key="highlightKey"
-        />
-        <template v-else>
-          <SettingsSection
-            v-for="(sec, si) in activeCategory.sections"
-            :key="sec.id"
-            :section="sec"
-            :highlight-key="highlightKey"
-            :start-index="sectionStartIndices[si] ?? 0"
-          />
-        </template>
+      <!-- 二级页面：分类正文 -->
+      <div
+        v-else
+        key="detail"
+        class="h-full overflow-y-auto [scrollbar-gutter:stable] px-6 py-5 sm:px-8"
+      >
+        <div class="mb-5 flex items-center gap-3">
+          <SButton variant="text" size="small" :aria-label="t('common.back')" @click="onBack">
+            <template #icon><IconLucideArrowLeft /></template>
+          </SButton>
+          <h2 v-if="activeCategory" class="text-xl font-bold">
+            {{ t(`settings.group.${activeCategory.id}`) }}
+          </h2>
+        </div>
+        <div ref="scrollRef">
+          <div v-if="activeCategory" :key="activeCategory.id" class="animate-fade-in">
+            <component
+              :is="activeCategory.component"
+              v-if="activeCategory.component"
+              :highlight-key="highlightKey"
+            />
+            <template v-else>
+              <SettingsSection
+                v-for="(sec, si) in activeCategory.sections"
+                :key="sec.id"
+                :section="sec"
+                :highlight-key="highlightKey"
+                :start-index="sectionStartIndices[si] ?? 0"
+              />
+            </template>
+          </div>
+        </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>
