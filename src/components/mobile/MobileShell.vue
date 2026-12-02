@@ -13,9 +13,8 @@ const route = useRoute();
 
 /** 底部固定区域高度：底栏 + 播放操作栏 */
 const bottomInset = computed(() => {
-  const tabBar = 56;
   const playerBar = media.track && !status.isPlayerExpanded ? 60 : 0;
-  return `${tabBar + playerBar}px`;
+  return `${playerBar}px`;
 });
 
 /** 受控缓存的移动端一级页面 */
