@@ -105,7 +105,7 @@ const start = (): void => {
     :open="props.open"
     :destroy-on-close="true"
     :title="t('recognition.title')"
-    width="420px"
+    width="360px"
     height="360px"
     :content-style="{ padding: '0 20px' }"
     @update:open="onOpenUpdate"
