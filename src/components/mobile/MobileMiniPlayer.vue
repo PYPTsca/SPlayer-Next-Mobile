@@ -80,15 +80,15 @@ const openQueue = (): void => {
             <IconMaterialSymbolsFavoriteOutlineRounded v-else />
           </template>
         </SButton>
-        <!-- 下一首 -->
+        <!-- 上一首 -->
         <SButton
           class="shrink-0"
           variant="tertiary"
           circle
           :size="34"
           :icon-size="20"
-          :aria-label="t('player.next')"
-          @click.stop="player.nextTrack()"
+          :aria-label="t('player.prev')"
+          @click.stop="player.prevTrack()"
         >
           <template #icon><IconMaterialSymbolsSkipNextRounded /></template>
         </SButton>
@@ -107,6 +107,18 @@ const openQueue = (): void => {
             <IconMaterialSymbolsPauseRounded v-if="status.isPlaying" />
             <IconMaterialSymbolsPlayArrowRounded v-else />
           </template>
+        </SButton>
+        <!-- 下一首 -->
+        <SButton
+          class="shrink-0"
+          variant="tertiary"
+          circle
+          :size="34"
+          :icon-size="20"
+          :aria-label="t('player.next')"
+          @click.stop="player.nextTrack()"
+        >
+          <template #icon><IconMaterialSymbolsSkipNextRounded /></template>
         </SButton>
         <!-- 播放列表 -->
         <SButton

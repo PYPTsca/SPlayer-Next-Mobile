@@ -83,6 +83,7 @@ declare module 'vue' {
     FullLyricLayout: typeof import('./src/components/player/FullPlayer/layouts/standard/FullLyricLayout.vue')['default']
     FullPlayer: typeof import('./src/components/player/FullPlayer/index.vue')['default']
     HotkeyConfig: typeof import('./src/components/settings/custom/HotkeyConfig.vue')['default']
+    IconLucideArrowLeft: typeof import('~icons/lucide/arrow-left')['default']
     IconLucideArrowLeftRight: typeof import('~icons/lucide/arrow-left-right')['default']
     IconLucideArrowRight: typeof import('~icons/lucide/arrow-right')['default']
     IconLucideArrowUp: typeof import('~icons/lucide/arrow-up')['default']
