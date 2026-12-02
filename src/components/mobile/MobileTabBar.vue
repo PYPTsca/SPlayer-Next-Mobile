@@ -21,6 +21,14 @@ const route = useRoute();
 const status = useStatusStore();
 const { t } = useI18n();
 const { enterHeartMode } = useHeartMode();
+const selectedActionKey = ref<string>();
+
+watch(
+  () => route.path,
+  () => {
+    selectedActionKey.value = undefined;
+  },
+);
 
 /** 底栏四项：首页 / 心动模式 / 歌单 / 我的 */
 const tabs = computed<MobileTabItem[]>(() => [
@@ -55,7 +63,7 @@ const tabs = computed<MobileTabItem[]>(() => [
 
 /** 当前高亮项，详情页不高亮 */
 const activeKey = computed(() => {
-  if (status.heartMode) return "heart";
+  if (selectedActionKey.value === "heart" && status.heartMode) return "heart";
   const path = route.path;
   if (path === "/") return "home";
   if (path.startsWith("/m/playlists")) return "playlists";
@@ -69,9 +77,11 @@ const activeKey = computed(() => {
  */
 const handleSelect = (item: MobileTabItem): void => {
   if (item.action) {
+    selectedActionKey.value = item.key;
     item.action();
     return;
   }
+  selectedActionKey.value = undefined;
   if (item.path && route.path !== item.path) void router.push(item.path);
 };
 </script>
