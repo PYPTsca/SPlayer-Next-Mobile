@@ -2,6 +2,7 @@
 const router = useRouter();
 const route = useRoute();
 const { t } = useI18n();
+const recognitionOpen = ref(false);
 
 /** 手机界面的一级页面，不显示返回按钮 */
 const TAB_ROOTS = new Set<string>(["/", "/m/playlists", "/m/profile"]);
@@ -68,5 +69,16 @@ const submit = (value?: string): void => {
         <IconLucideCircleX class="size-4" />
       </button>
     </div>
+    <SButton
+      class="app-no-drag shrink-0"
+      variant="tertiary"
+      circle
+      :size="40"
+      :icon-size="20"
+      @click="recognitionOpen = true"
+    >
+      <template #icon><IconLucideAudioWaveform /></template>
+    </SButton>
+    <RecognitionDialog v-model:open="recognitionOpen" />
   </header>
 </template>
